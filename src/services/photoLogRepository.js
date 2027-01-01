@@ -52,10 +52,12 @@ async function uploadPhotoPairToSupabase(orderId, photoId, item) {
   const [thumbRes, fullRes] = await Promise.all([
     supabase.storage.from(STORAGE_BUCKET).upload(thumbPath, item.thumb_blob, {
       contentType: 'image/jpeg',
+      cacheControl: '31536000',
       upsert: true
     }),
     supabase.storage.from(STORAGE_BUCKET).upload(fullPath, item.full_blob, {
       contentType: 'image/jpeg',
+      cacheControl: '31536000',
       upsert: true
     })
   ])
